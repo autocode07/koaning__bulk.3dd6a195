@@ -30,6 +30,11 @@ def get_color_mapping(df: pd.DataFrame) -> Tuple[Optional[bokeh.transform.transf
             nan_color="grey"
         )
     elif color_datatype.startswith("float") or color_datatype.startswith("int"):
+        raise TypeError(
+            f"We currently only support the following type for 'color' column: 'int*', 'float*', 'object'. "
+            f"Got {color_datatype}."
+        )
+    else:
         all_values = df["color"].dropna().values
         mapper = linear_cmap(
             field_name="color",
@@ -37,10 +42,5 @@ def get_color_mapping(df: pd.DataFrame) -> Tuple[Optional[bokeh.transform.transf
             low=all_values.min(),
             high=all_values.max(),
             nan_color="grey"
-        )
-    else:
-        raise TypeError(
-            f"We currently only support the following type for 'color' column: 'int*', 'float*', 'object'. "
-            f"Got {color_datatype}."
         )
     return mapper, df
